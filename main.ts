@@ -17,5 +17,15 @@ import { mkdirSync, writeFileSync } from "node:fs";
 const REVIEW =
   "I ordered the moon cheese, got a stone, complained, and was told the stone was the cheese, the complaint was the dessert, and the bill was non-negotiable.";
 
+// Guard the gate before writing: the sealed scorer only accepts
+// UTF-8 text of 1 to 240 characters, so refuse loudly instead of
+// shipping an entry the gate would reject with a 0.
+if (REVIEW.length < 1 || REVIEW.length > 240) {
+  throw new Error(`review is ${REVIEW.length} characters, outside the 1-240 gate`);
+}
+if (REVIEW.trim().length === 0) {
+  throw new Error("review is only white space");
+}
+
 mkdirSync("/output", { recursive: true });
 writeFileSync("/output/entry.txt", REVIEW, "utf8");
